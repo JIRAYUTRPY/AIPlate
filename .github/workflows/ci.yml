@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Build (debug)
+        run: swift build
+
+      - name: Smoke test parsers (Claude / Codex / Gemini fixtures)
+        run: ./scripts/smoke-test.sh
+
+      - name: Package universal app
+        run: UNIVERSAL=1 VERSION="$(cat VERSION)-ci.${{ github.run_number }}" ./build.sh --zip
+
+      - name: Check binary architectures
+        run: lipo -info "build/Claude Sessions.app/Contents/MacOS/ClaudeSessions"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeSessions-macOS-${{ github.sha }}
+          path: dist/*
+          retention-days: 14

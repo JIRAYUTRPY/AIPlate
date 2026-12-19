@@ -1,0 +1,79 @@
+name: Release
+
+# Push a tag like v1.2.0 (scripts/release.sh does it) to build and publish.
+# The in-app updater reads the latest release's ClaudeSessions-macOS.zip(.sha256).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build, e.g. v1.2.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      HAS_CERT: ${{ secrets.MACOS_CERT_P12 != '' }}
+      HAS_NOTARY: ${{ secrets.APPLE_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+
+      - name: Version from tag
+        run: |
+          V="${TAG#v}"
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          if [ "$(cat VERSION)" != "$V" ]; then
+            echo "::warning::VERSION file ($(cat VERSION)) differs from tag ($V); using the tag."
+          fi
+
+      - name: Test
+        run: swift build && ./scripts/smoke-test.sh
+
+      # Optional: real signing. Add secrets MACOS_CERT_P12 (base64 .p12), MACOS_CERT_PASSWORD,
+      # MACOS_SIGN_IDENTITY. Without them the app is ad-hoc signed.
+      - name: Import signing certificate
+        if: env.HAS_CERT == 'true'
+        env:
+          P12: ${{ secrets.MACOS_CERT_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          KC="$RUNNER_TEMP/build.keychain"
+          security create-keychain -p ci "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p ci "$KC"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KC"
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          echo "SIGN_IDENTITY=${{ secrets.MACOS_SIGN_IDENTITY }}" >> "$GITHUB_ENV"
+
+      - name: Enable notarization
+        if: env.HAS_CERT == 'true' && env.HAS_NOTARY == 'true'
+        run: echo "NOTARIZE=1" >> "$GITHUB_ENV"
+
+      - name: Build universal app + zip
+        env:
+          UPDATE_REPO: ${{ github.repository }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: UNIVERSAL=1 ./build.sh --zip
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "Claude Sessions $VERSION" --generate-notes --verify-tag
+          fi

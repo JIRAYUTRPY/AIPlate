@@ -1,0 +1,7 @@
+{"timestamp":"2026-12-01T10:00:00.000Z","type":"session_meta","payload":{"id":"22222222-2222-4222-8222-222222222222","timestamp":"2026-12-01T10:00:00.000Z","cwd":"/tmp/demo","originator":"codex_cli_rs","cli_version":"0.50.0","git":{"branch":"feature/x"}}}
+{"timestamp":"2026-12-01T10:00:00.100Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/tmp/demo</cwd>\n</environment_context>"}]}}
+{"timestamp":"2026-12-01T10:00:01.000Z","type":"turn_context","payload":{"cwd":"/tmp/demo","model":"gpt-5-codex"}}
+{"timestamp":"2026-12-01T10:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"fixture-codex: write tests"}]}}
+{"timestamp":"2026-12-01T10:00:02.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"bash\",\"-lc\",\"go test ./...\"]}","call_id":"c1"}}
+{"timestamp":"2026-12-01T10:00:03.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":"{\"output\":\"ok demo 0.01s\",\"metadata\":{\"exit_code\":0}}"}}
+{"timestamp":"2026-12-01T10:00:04.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Tests pass."}]}}

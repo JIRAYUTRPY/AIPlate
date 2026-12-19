@@ -1,0 +1,4 @@
+{"sessionId":"33333333-3333-4333-8333-333333333333","projectHash":"abc123","startTime":"2026-12-01T10:00:00.000Z","lastUpdated":"2026-12-01T10:01:00.000Z","messages":[
+{"id":"m1","timestamp":"2026-12-01T10:00:00.000Z","type":"user","content":"fixture-gemini: explain main.go"},
+{"id":"m2","timestamp":"2026-12-01T10:00:05.000Z","type":"gemini","content":"It starts an HTTP server.","model":"gemini-2.5-pro","thoughts":[{"subject":"Reading","description":"Look at main.go"}],"toolCalls":[{"id":"x","name":"read_file","displayName":"ReadFile","args":{"absolute_path":"/tmp/demo/main.go"},"status":"success","resultDisplay":"package main"}]}
+]}
