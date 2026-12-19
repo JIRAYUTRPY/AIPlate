@@ -2,7 +2,7 @@
 # Runs the parsers against Tests/Fixtures and checks every provider is read correctly.
 set -eu
 cd "$(dirname "$0")/.."
-BIN="${1:-.build/debug/ClaudeSessions}"
+BIN="${1:-.build/debug/AIPlate}"
 F="$PWD/Tests/Fixtures"
 export CLAUDE_CONFIG_DIR="$F/claude" CODEX_HOME="$F/codex" GEMINI_DIR="$F/gemini"
 

@@ -48,7 +48,7 @@
 |---|---|
 | Terminal.app | AppleScript `do script` |
 | iTerm | AppleScript `create window` + `write text` |
-| Warp | เขียน Launch Configuration ไว้ที่ `~/.warp/launch_configurations/claude-sessions.yaml` แล้วเปิด `warp://launch/…` |
+| Warp | เขียน Launch Configuration ไว้ที่ `~/.warp/launch_configurations/aiplate.yaml` แล้วเปิด `warp://launch/…` |
 
 ถ้าเปิด terminal ไม่ได้ แอปจะ copy คำสั่งไว้ใน clipboard ให้วางเอง
 
@@ -64,7 +64,7 @@
    อ่าน login ของ Claude Code จาก Keychain แล้วถามข้อมูลการใช้งานของแพลนจาก api.anthropic.com ทุก 1 นาที (เป็น endpoint เดียวกับที่ `/usage` ใช้)
    อัปเดตเองแม้ไม่ได้เปิด CLI แอปไม่แก้ไขและไม่ต่ออายุ token เอง ถ้า token หมดอายุ ให้เปิด Claude Code สักครั้งเพื่อต่ออายุ
 2. **CLI status-line feed** (เมนู *Set Up CLI Status-Line Feed…*)
-   ตั้ง `statusLine` ใน `~/.claude/settings.json` ให้ชี้ไปที่ `~/.claude/claude-sessions/statusline.sh`
+   ตั้ง `statusLine` ใน `~/.claude/settings.json` ให้ชี้ไปที่ `~/.claude/aiplate/statusline.sh`
    ทุกครั้งที่ CLI แสดง status line สคริปต์จะส่ง `rate_limits` มาให้แอป ไม่ต้องใช้ Keychain แต่ตัวเลขจะอัปเดตเฉพาะตอนที่ CLI เปิดอยู่
 
 ## Settings (⌘,)

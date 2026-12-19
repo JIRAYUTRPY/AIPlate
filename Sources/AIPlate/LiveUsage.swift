@@ -65,7 +65,7 @@ enum LiveUsage {
         req.setValue("Bearer \(t.value)", forHTTPHeaderField: "Authorization")
         req.setValue("oauth-2025-04-20", forHTTPHeaderField: "anthropic-beta")
         req.setValue("application/json", forHTTPHeaderField: "Accept")
-        req.setValue("claude-sessions-gui/1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("aiplate-gui/1.0", forHTTPHeaderField: "User-Agent")
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0

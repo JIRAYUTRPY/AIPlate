@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "ClaudeSessions",
+    name: "AIPlate",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "ClaudeSessions", path: "Sources/ClaudeSessions")
+        .executableTarget(name: "AIPlate", path: "Sources/AIPlate")
     ]
 )

@@ -114,12 +114,12 @@ enum SessionActions {
     /// (YAML in ~/.warp/launch_configurations opened via warp://launch/<path>).
     private static func runInWarp(_ command: String, cwd: String, fallbackLine: String) {
         let dir = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".warp/launch_configurations")
-        let file = dir.appendingPathComponent("claude-sessions.yaml")
+        let file = dir.appendingPathComponent("aiplate.yaml")
         func q(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\"" }
         let yaml = """
         ---
-        # Written by Claude Sessions each time it opens a session in Warp.
-        name: Claude Sessions
+        # Written by AIPlate each time it opens a session in Warp.
+        name: AIPlate
         windows:
           - tabs:
               - title: \(q(URL(fileURLWithPath: cwd).lastPathComponent))

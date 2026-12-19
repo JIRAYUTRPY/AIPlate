@@ -4,8 +4,8 @@
 
 ```
 GitHub Releases (latest)
-  ├─ ClaudeSessions-macOS.zip
-  └─ ClaudeSessions-macOS.zip.sha256
+  ├─ AIPlate-macOS.zip
+  └─ AIPlate-macOS.zip.sha256
         │  1. เช็กตอนเปิดแอป (หลังผ่านไป 8 วินาที) และทุก 6 ชั่วโมง
         ▼     GET api.github.com/repos/<UpdateRepository>/releases/latest
    ถ้าเวอร์ชันใหม่กว่า → ถามผู้ใช้: Install & Relaunch / Later / Skip This Version
@@ -18,7 +18,7 @@ GitHub Releases (latest)
 ```
 
 - repo ที่ใช้เช็กอัปเดตถูกฝังไว้ใน `Info.plist` (key `UpdateRepository`) ตอน build
-  CI ใส่ `${{ github.repository }}` ให้อัตโนมัติ ถ้า build เองบนเครื่อง ค่าเริ่มต้นคือ `JIRAYUTRPY/claude-sessions` (เปลี่ยนได้ด้วย `UPDATE_REPO=…`)
+  CI ใส่ `${{ github.repository }}` ให้อัตโนมัติ ถ้า build เองบนเครื่อง ค่าเริ่มต้นคือ `JIRAYUTRPY/AIPlate` (เปลี่ยนได้ด้วย `UPDATE_REPO=…`)
 - **repo ต้องเป็น public** เพราะ updater เรียก GitHub API แบบไม่ login
 - ปิดการเช็กอัตโนมัติได้ที่ Settings → Updates ส่วนการเช็กเองทำได้จากเมนูแอป → *Check for Updates…* หรือจากไอคอนที่แถบเมนู
 - ถ้าแอปอยู่ในโฟลเดอร์ที่เขียนไม่ได้ (เช่น `/Applications` ที่ต้องใช้สิทธิ์ admin) แอปจะเสนอให้เปิดหน้า release เพื่ออัปเดตเองแทน
@@ -37,7 +37,9 @@ GitHub Releases (latest)
 2. build และรัน smoke test
 3. sign และ notarize ถ้ามี secret
 4. `UNIVERSAL=1 ./build.sh --zip`
-5. สร้าง GitHub Release พร้อม release notes อัตโนมัติ และแนบ zip กับ `.sha256`
+5. สร้าง GitHub Release พร้อม release notes อัตโนมัติ และแนบไฟล์:
+   - `AIPlate-macOS.dmg` (+ `.sha256`): สำหรับคนโหลดไปติดตั้ง ปุ่ม Download DMG ใน README ลิงก์มาที่ไฟล์นี้ของ release ล่าสุด
+   - `AIPlate-macOS.zip` (+ `.sha256`): ไฟล์ที่ updater ในแอปใช้
 
 ถ้าต้อง build tag เดิมใหม่ ให้ใช้ *Run workflow* แล้วใส่ชื่อ tag
 

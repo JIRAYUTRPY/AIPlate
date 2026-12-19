@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v1.2.0 (scripts/release.sh does it) to build and publish.
-# The in-app updater reads the latest release's ClaudeSessions-macOS.zip(.sha256).
+# The in-app updater reads the latest release's AIPlate-macOS.zip(.sha256).
 on:
   push:
     tags: ["v*"]
@@ -60,13 +60,13 @@ jobs:
         if: env.HAS_CERT == 'true' && env.HAS_NOTARY == 'true'
         run: echo "NOTARIZE=1" >> "$GITHUB_ENV"
 
-      - name: Build universal app + zip
+      - name: Build universal app + zip + dmg
         env:
           UPDATE_REPO: ${{ github.repository }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-        run: UNIVERSAL=1 ./build.sh --zip
+        run: UNIVERSAL=1 ./build.sh --zip --dmg
 
       - name: Publish GitHub release
         env:
@@ -75,5 +75,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
           else
-            gh release create "$TAG" dist/* --title "Claude Sessions $VERSION" --generate-notes --verify-tag
+            gh release create "$TAG" dist/* --title "AIPlate $VERSION" --generate-notes --verify-tag
           fi

@@ -43,7 +43,7 @@ struct MyProvider: SessionProvider {
 
 1. **Local model (Ollama / LM Studio)**: เครื่องมือพวกนี้ไม่เก็บประวัติแชตเป็นไฟล์ จึงต้องทำเป็นหน้าแชตในแอปเอง
    - ต่อ API ที่เข้ากันได้กับ OpenAI (`http://localhost:11434/v1`, `http://localhost:1234/v1`)
-   - เก็บประวัติเป็น JSONL ใน `~/Library/Application Support/Claude Sessions/chats/` แล้วอ่านผ่าน provider `local` แบบเดียวกับตัวอื่น
+   - เก็บประวัติเป็น JSONL ใน `~/Library/Application Support/AIPlate/chats/` แล้วอ่านผ่าน provider `local` แบบเดียวกับตัวอื่น
 2. **GPT / Gemini ผ่าน API โดยตรง**: ใช้หน้าแชตเดียวกัน, เก็บ API key ใน Keychain และเลือก model ได้ในแต่ละ session
 3. **% limit ของหลายแพลตฟอร์ม**: ขยาย `UsageMonitor` ให้รองรับหลายแหล่ง (เช่น rate-limit header ของ OpenAI)
 4. **Continue across tools**: ส่งบทสนทนาจาก provider หนึ่งไปเป็น context ของอีก provider

@@ -1,6 +1,6 @@
 import Foundation
 
-/// `ClaudeSessions --dump [session-id]` — prints what the parsers see and exits.
+/// `AIPlate --dump [session-id]` — prints what the parsers see and exits.
 /// Used by the CI smoke test (with CLAUDE_CONFIG_DIR / CODEX_HOME / GEMINI_DIR pointing at fixtures).
 enum DebugDump {
     static func run(_ args: [String]) {

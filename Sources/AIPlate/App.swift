@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 @main
-struct ClaudeSessionsApp: App {
+struct AIPlateApp: App {
     @LocalState private var store = SessionStore()
 
     init() {
-        // `ClaudeSessions --dump [session-id]` prints parsed data and exits (handy for debugging).
+        // `AIPlate --dump [session-id]` prints parsed data and exits (handy for debugging).
         let args = CommandLine.arguments
         if args.count > 1, args[1] == "--dump" { DebugDump.run(Array(args.dropFirst(2))); exit(0) }
         NSApplication.shared.setActivationPolicy(.regular)
@@ -17,7 +17,7 @@ struct ClaudeSessionsApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("Claude Sessions") {
+        WindowGroup("AIPlate") {
             ContentView()
                 .environment(store)
                 .frame(minWidth: 1080, minHeight: 640)

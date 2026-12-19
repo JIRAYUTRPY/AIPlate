@@ -5,15 +5,15 @@ import Foundation
 /// Self-updater backed by GitHub Releases.
 ///
 /// A release (made by .github/workflows/release.yml) carries:
-///   ClaudeSessions-macOS.zip         the app bundle (ditto-zipped)
-///   ClaudeSessions-macOS.zip.sha256  its SHA-256
+///   AIPlate-macOS.zip         the app bundle (ditto-zipped)
+///   AIPlate-macOS.zip.sha256  its SHA-256
 /// The app downloads the zip, checks the hash and bundle id, swaps itself in place
 /// with a small helper script, and relaunches. See docs/UPDATES.md.
 @MainActor
 final class Updater: NSObject {
     static let shared = Updater()
 
-    static let assetName = "ClaudeSessions-macOS.zip"
+    static let assetName = "AIPlate-macOS.zip"
     static let autoCheckKey = "autoCheckUpdates"
     static let skippedKey = "skippedVersion"
     private static let checkInterval: TimeInterval = 6 * 3600
@@ -76,14 +76,14 @@ final class Updater: NSObject {
             return
         }
         guard let r = release, Self.isNewer(r.version, than: currentVersion) else {
-            if userInitiated { info("You're up to date", "Claude Sessions \(currentVersion) is the latest version.") }
+            if userInitiated { info("You're up to date", "AIPlate \(currentVersion) is the latest version.") }
             return
         }
         if !userInitiated, UserDefaults.standard.string(forKey: Self.skippedKey) == r.version { return }
 
         NSApp.activate(ignoringOtherApps: true)
         let a = NSAlert()
-        a.messageText = "Claude Sessions \(r.version) is available"
+        a.messageText = "AIPlate \(r.version) is available"
         let notes = r.notes.count > 1200 ? String(r.notes.prefix(1200)) + "…" : r.notes
         a.informativeText = "You have \(currentVersion).\n\n\(notes)"
         a.addButton(withTitle: "Install & Relaunch")
@@ -101,7 +101,7 @@ final class Updater: NSObject {
     private func fetchLatest() async throws -> Release? {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        req.setValue("ClaudeSessions/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        req.setValue("AIPlate/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         req.timeoutInterval = 20
         let (data, resp) = try await URLSession.shared.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
@@ -149,7 +149,7 @@ final class Updater: NSObject {
             }
             guard let shaURL = r.sha else { throw UpdateError.message("The release has no checksum file; refusing to install.") }
 
-            let work = FileManager.default.temporaryDirectory.appendingPathComponent("ClaudeSessionsUpdate-\(UUID().uuidString)")
+            let work = FileManager.default.temporaryDirectory.appendingPathComponent("AIPlateUpdate-\(UUID().uuidString)")
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
 
             let (tmpZip, zipResp) = try await URLSession.shared.download(from: r.zip)

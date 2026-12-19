@@ -27,7 +27,7 @@ struct UsageSnapshot {
 }
 
 enum UsageFeed {
-    static let dir = SessionStore.claudeRoot.appendingPathComponent("claude-sessions")
+    static let dir = SessionStore.claudeRoot.appendingPathComponent("aiplate")
     static let usageFile = dir.appendingPathComponent("usage.json")
     static let script = dir.appendingPathComponent("statusline.sh")
     static let settingsFile = SessionStore.claudeRoot.appendingPathComponent("settings.json")
@@ -59,7 +59,7 @@ enum UsageFeed {
 
     static let scriptSource = #"""
 #!/usr/bin/env python3
-# Claude Sessions status line (installed by the Claude Sessions app).
+# AIPlate status line (installed by the AIPlate app).
 # Shows model + plan limits in the CLI and shares rate_limits with the app.
 import json, os, sys, time, tempfile
 try:
@@ -68,7 +68,7 @@ except Exception:
     d = {}
 rl = d.get("rate_limits") or {}
 model = (d.get("model") or {}).get("display_name")
-out_dir = os.path.expanduser("~/.claude/claude-sessions")
+out_dir = os.path.expanduser("~/.claude/aiplate")
 if rl:
     try:
         os.makedirs(out_dir, exist_ok=True)
@@ -103,7 +103,7 @@ print(" · ".join(parts))
         guard let d = try? Data(contentsOf: settingsFile),
               let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
               let sl = o["statusLine"] as? [String: Any], let cmd = sl["command"] as? String else { return false }
-        return cmd.contains("claude-sessions/statusline.sh")
+        return cmd.contains("aiplate/statusline.sh")
     }
 }
 
@@ -181,7 +181,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let a = NSAlert()
         a.messageText = "Use live usage from Anthropic?"
         a.informativeText = """
-        Claude Sessions will read the login Claude Code keeps in your Keychain ("Claude Code-credentials") and ask api.anthropic.com for your plan usage once a minute — the same request /usage makes.
+        AIPlate will read the login Claude Code keeps in your Keychain ("Claude Code-credentials") and ask api.anthropic.com for your plan usage once a minute — the same request /usage makes.
 
         macOS will ask you to allow Keychain access; choose "Always Allow" to avoid repeat prompts. The token stays on this Mac and is never written or refreshed by this app.
         """
@@ -282,7 +282,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let upd = NSMenuItem(title: "Check for Updates…", action: #selector(Updater.checkFromMenu), keyEquivalent: "")
         upd.target = Updater.shared
         menu.addItem(upd)
-        menu.addItem(action("Open Claude Sessions", #selector(openMain), key: "o"))
+        menu.addItem(action("Open AIPlate", #selector(openMain), key: "o"))
         menu.addItem(action("Quit", #selector(quit), key: "q"))
     }
 
